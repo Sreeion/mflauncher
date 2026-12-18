@@ -1,0 +1,607 @@
+:root {
+  font-family: "Geologica Variable", "Geologica", system-ui, "Segoe UI", -apple-system, sans-serif;
+  color-scheme: dark;
+
+  /* OLED-палитра */
+  --oled-black: #000000;
+  --oled-surface: #121212;
+  --oled-navy: #0a0e27;
+  --oled-green: #39ff14;
+  --oled-blue: #0080ff;
+  --oled-gold: #ffd700;
+  --oled-purple: #bf00ff;
+  --oled-text: #9ca3af;
+  --oled-border: #1f2937;
+  --oled-border-hover: #374151;
+
+  --bg: var(--oled-black);
+  --card: var(--oled-black);
+  --card-hover: var(--oled-surface);
+  --border: var(--oled-border);
+  --border-light: var(--oled-border-hover);
+  --text: #f3f4f6;
+  --muted: var(--oled-text);
+  --accent: var(--oled-green);
+  --accent-2: var(--oled-green);
+  --accent-dark: #2bd40f;
+  --danger: #ff6b6b;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--oled-black);
+  color: var(--oled-text);
+  font-family: "Geologica Variable", "Geologica", system-ui, "Segoe UI", -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+
+h1,
+h2,
+h3 {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ---------- Шапка ---------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 20px;
+  color: var(--oled-black);
+  background: var(--oled-green);
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.55);
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--oled-surface);
+  border: 1px solid var(--oled-border);
+  border-radius: 10px;
+}
+
+.tab {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--oled-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.tab:hover:not(.active) {
+  color: #ffffff;
+  background: #1a1a1a;
+}
+
+.tab.active {
+  background: var(--oled-green);
+  color: var(--oled-black);
+  box-shadow: 0 0 16px rgba(57, 255, 20, 0.4);
+}
+
+/* ---------- Карточки ---------- */
+
+.card {
+  background: var(--oled-black);
+  border: 1px solid var(--oled-border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  transition: border-color 150ms ease;
+}
+
+.card:hover {
+  border-color: var(--oled-border-hover);
+}
+
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+  color: #ffffff;
+}
+
+.card h3 {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--oled-text);
+}
+
+/* ---------- Поля ---------- */
+
+.field {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.field > span {
+  display: block;
+  font-size: 13px;
+  color: var(--oled-text);
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--oled-border);
+  background: var(--oled-surface);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--oled-green);
+  box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.15);
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239ca3af'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+select option {
+  background: var(--oled-surface);
+  color: var(--text);
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.row .row input,
+.row input[type="text"] {
+  flex: 1;
+}
+
+.actions {
+  margin-top: 14px;
+}
+
+/* ---------- Кнопки ---------- */
+
+button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--oled-border-hover);
+  background: var(--oled-surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: #1c1c1c;
+  border-color: #4b5563;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+button.primary {
+  background: var(--oled-green);
+  border-color: transparent;
+  color: var(--oled-black);
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: #4dff2e;
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.4);
+}
+
+/* ---------- Чекбокс ---------- */
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--oled-green);
+}
+
+/* ---------- Прогресс ---------- */
+
+.progress {
+  height: 10px;
+  background: var(--oled-surface);
+  border: 1px solid var(--oled-border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 14px 0 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--oled-green);
+  border-radius: 6px;
+  transition: width 250ms ease;
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.6);
+}
+
+.status {
+  margin: 0;
+  font-size: 14px;
+  color: var(--oled-text);
+}
+
+.eta {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--oled-blue);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.muted {
+  color: var(--oled-text);
+  font-size: 13px;
+}
+
+/* ---------- Список файлов ---------- */
+
+.file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.file-list li {
+  padding: 4px 0;
+  font-size: 13px;
+  word-break: break-all;
+  border-bottom: 1px solid rgba(31, 41, 55, 0.6);
+  color: var(--oled-text);
+}
+
+.file-list li:last-child {
+  border-bottom: none;
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.badge.new {
+  background: rgba(57, 255, 20, 0.12);
+  color: var(--oled-green);
+}
+
+.badge.changed {
+  background: rgba(255, 215, 0, 0.12);
+  color: var(--oled-gold);
+}
+
+.badge.delete {
+  background: rgba(191, 0, 255, 0.14);
+  color: #e58fff;
+}
+
+/* ---------- Ошибки ---------- */
+
+.card.error {
+  border-color: rgba(255, 107, 107, 0.5);
+  background: rgba(255, 107, 107, 0.05);
+}
+
+.card.error p {
+  color: var(--danger);
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- Баннер обновления ---------- */
+
+.update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-color: rgba(255, 215, 0, 0.35);
+}
+
+.update-banner strong {
+  color: var(--oled-gold);
+}
+
+.update-banner p {
+  margin: 4px 0 0;
+}
+
+.update-banner .row {
+  flex-shrink: 0;
+}
+
+/* ---------- Экран игры ---------- */
+
+.play-card {
+  text-align: center;
+  padding: 36px 24px 28px;
+  background:
+    radial-gradient(500px 220px at 50% -40%, rgba(57, 255, 20, 0.08), transparent 70%),
+    var(--oled-black);
+}
+
+.play-card .row {
+  justify-content: center;
+}
+
+.play-card .field {
+  text-align: left;
+  margin-bottom: 0;
+}
+
+.play-card .field > span {
+  text-align: center;
+}
+
+.play-button {
+  margin-top: 22px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 15px 56px;
+  border-radius: 14px;
+  background: var(--oled-green);
+  border: none;
+  color: var(--oled-black);
+  box-shadow:
+    0 0 30px rgba(57, 255, 20, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.play-button:hover:not(:disabled) {
+  background: #4dff2e;
+  box-shadow:
+    0 0 44px rgba(57, 255, 20, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.download-button {
+  margin-top: 22px;
+  margin-right: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 13px 36px;
+  border-radius: 12px;
+  background: var(--oled-gold);
+  border: none;
+  color: var(--oled-black);
+  box-shadow: 0 0 24px rgba(255, 215, 0, 0.3);
+}
+
+.download-button:hover:not(:disabled) {
+  background: #ffe14d;
+  box-shadow: 0 0 32px rgba(255, 215, 0, 0.5);
+}
+
+.download-button:disabled {
+  background: var(--oled-surface);
+  box-shadow: none;
+  color: var(--oled-text);
+}
+
+.play-button:disabled {
+  background: var(--oled-surface);
+  box-shadow: none;
+  color: var(--oled-text);
+}
+
+.invite-box {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.invite-hint {
+  color: var(--oled-text-dim, #9aa0a6);
+  font-size: 14px;
+}
+
+.invite-input {
+  width: 220px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--oled-surface);
+  border: 1px solid var(--oled-border, #2a2a2a);
+  color: var(--oled-text);
+  font: inherit;
+  text-align: center;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.invite-input:focus {
+  outline: none;
+  border-color: var(--oled-blue, #0080FF);
+  box-shadow: 0 0 14px rgba(0, 128, 255, 0.35);
+}
+
+.invite-button {
+  margin-top: 0;
+  padding: 11px 30px;
+  font-size: 15px;
+}
+
+.cancel-button {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 28px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid var(--oled-red, #ff3355);
+  color: var(--oled-red, #ff3355);
+}
+
+.cancel-button:hover:not(:disabled) {
+  background: rgba(255, 51, 85, 0.12);
+  box-shadow: 0 0 18px rgba(255, 51, 85, 0.35);
+}
+
+/* ---------- Скрываемый блок ---------- */
+
+.advanced summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--oled-text);
+  margin-bottom: 10px;
+  user-select: none;
+}
+
+.advanced summary:hover {
+  color: #ffffff;
+}
+
+.advanced[open] summary {
+  margin-bottom: 18px;
+  color: #ffffff;
+}
+
+/* ---------- Ползунок ---------- */
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--oled-surface);
+  border: 1px solid var(--oled-border);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--oled-green);
+  border: 2px solid var(--oled-black);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.7);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--oled-green);
+  border: 2px solid var(--oled-black);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.7);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--oled-surface);
+  border: 1px solid var(--oled-border);
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
