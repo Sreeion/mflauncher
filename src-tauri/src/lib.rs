@@ -191,10 +191,26 @@ fn snapshot_path(app: &AppHandle) -> Result<PathBuf, String> {
     Ok(data_dir(app)?.join(SNAPSHOT_FILE))
 }
 
+/// Дефолтные настройки для первого запуска (settings.json ещё нет)
+fn default_settings() -> Settings {
+    Settings {
+        server_url: "https://mf-dist.sreeionreal.workers.dev".to_string(),
+        mc_version: DEFAULT_MC_VERSION.to_string(),
+        loader: "neoforge".to_string(),
+        username: "Player".to_string(),
+        memory_mb: 8192,
+        lang: "ru".to_string(),
+        ..Settings::default()
+    }
+}
+
 fn load_settings(app: &AppHandle) -> Result<Settings, String> {
     let path = settings_path(app)?;
     if !path.exists() {
-        return Ok(Settings::default());
+        // Создаём settings.json с дефолтами при первом запуске
+        let settings = default_settings();
+        let _ = save_settings_file(app, &settings);
+        return Ok(settings);
     }
     let data = std::fs::read_to_string(&path)
         .map_err(|e| tr(&format!("Не удалось прочитать настройки: {e}"), &format!("Failed to read settings: {e}")))?;
