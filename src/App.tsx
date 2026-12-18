@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { open } from "@tauri-apps/plugin-dialog";
+import { check as checkLauncherUpdate } from "@tauri-apps/plugin-updater";
+import { relaunch } from "@tauri-apps/plugin-process";
 import { LANGUAGES, t as translate, type Lang, type StringKey } from "./i18n";
 import "./App.css";
 
@@ -191,6 +193,33 @@ export default function App() {
     invoke("cancel_operation").catch(() => {});
     setStatus(t("cancelling"));
   }, [t]);
+
+  const checkSelfUpdate = useCallback(
+    async (silent = false) => {
+      try {
+        const update = await checkLauncherUpdate();
+        if (!update) {
+          if (!silent) setStatus(t("launcher_up_to_date"));
+          return;
+        }
+        const ok = window.confirm(
+          t("launcher_update_confirm", { version: update.version }),
+        );
+        if (!ok) return;
+        setStatus(t("launcher_downloading"));
+        await update.downloadAndInstall();
+        await relaunch();
+      } catch (e) {
+        if (!silent) setError(String(e));
+      }
+    },
+    [t],
+  );
+
+  // Тихая проверка обновления самого лаунчера при запуске
+  useEffect(() => {
+    checkSelfUpdate(true);
+  }, [checkSelfUpdate]);
 
   const [inviteInput, setInviteInput] = useState("");
   const [activating, setActivating] = useState(false);
@@ -723,6 +752,12 @@ export default function App() {
                   onClick={apply}
                 >
                   {busy === "apply" ? t("updating") : t("install_update")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => checkSelfUpdate(false)}
+                >
+                  {t("launcher_check")}
                 </button>
               </div>
 
