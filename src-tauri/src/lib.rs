@@ -697,9 +697,13 @@ fn require_instance(settings: &Settings) -> Result<(PathBuf, PathBuf), String> {
         return Err(tr("Не указана папка инстансов в настройках", "Instances folder is not set in settings"));
     }
     let base = PathBuf::from(settings.instance_path.trim());
-    if !base.is_dir() {
-        return Err(tr(&format!("Папка инстансов не найдена: {}", base.display()), &format!("Instances folder not found: {}", base.display())));
-    }
+    // Папки инстансов может не быть (первый запуск / очистка) — создаём
+    std::fs::create_dir_all(&base).map_err(|e| {
+        tr(
+            &format!("Не удалось создать папку инстансов: {e}"),
+            &format!("Failed to create instances folder: {e}"),
+        )
+    })?;
     let instance = instance_dir(settings);
     // Миграция: старый инстанс mc-<ver> переименовываем в mfsurv6
     if !instance.exists() && !settings.is_vanilla() {
